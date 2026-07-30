@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalStore - Boutique de Contenu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fichier CSS personnalisé -->
+    <link rel="stylesheet" href="style.css">
+    <!-- SDK PayPal avec votre Client ID réel -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AfJmyuSNgHorgTyUbsfKIeHzQXUvrVXxDKj6QYZnWJRM2PyBVfdgkB7lTLiLFIeeMCBeR_dhPHFCDDWS&currency=EUR"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- En-tête -->
+    <header class="bg-gray-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-store text-amber-400 text-2xl"></i>
+                <span class="text-xl font-bold tracking-wider">Digital<span class="text-amber-400">Store</span></span>
+            </div>
+            
+            <!-- Barre de recherche -->
+            <div class="flex-1 max-w-xl mx-6 hidden md:flex">
+                <div class="relative w-full">
+                    <input type="text" id="searchInput" placeholder="Rechercher un contenu..." 
+                           class="w-full py-2 px-4 rounded-l-md text-gray-900 focus:outline-none">
+                    <button onclick="filterProducts()" class="absolute right-0 top-0 bottom-0 bg-amber-500 hover:bg-amber-600 px-5 rounded-r-md text-gray-900 font-semibold">
+                        <i class="fa-solid fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panier -->
+            <div class="flex items-center space-x-4">
+                <button onclick="toggleCart()" class="relative bg-gray-800 hover:bg-gray-700 px-4 py-2 rounded-md flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-cart-shopping text-amber-400"></i>
+                    <span class="hidden sm:inline">Panier</span>
+                    <span id="cartCount" class="bg-amber-500 text-gray-900 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bannière Hero -->
+    <section class="bg-gradient-to-r from-gray-900 to-indigo-900 text-white py-16 px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Téléchargez vos contenus instantanément</h1>
+            <p class="text-lg text-gray-300 mb-8">E-books, formations et ressources sécurisées via PayPal.</p>
+            <a href="#catalog" class="bg-amber-500 hover:bg-amber-400 text-gray-900 font-bold px-8 py-3 rounded-md shadow-lg transition">Voir le catalogue</a>
+        </div>
+    </section>
+
+    <!-- Catalogue -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 py-12">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold border-l-4 border-amber-500 pl-3">Catalogue des produits</h2>
+            <div class="text-sm text-gray-500" id="productCount"></div>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </main>
+
+    <!-- Panier / Tiroir de Paiement -->
+    <div id="cartDrawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 bg-gray-900 text-white flex justify-between items-center">
+            <h3 class="text-lg font-bold flex items-center space-x-2">
+                <i class="fa-solid fa-cart-shopping text-amber-400"></i>
+                <span>Mon Panier</span>
+            </h3>
+            <button onclick="toggleCart()" class="text-gray-400 hover:text-white text-xl">&times;</button>
+        </div>
+        
+        <div id="cartItems" class="flex-1 overflow-y-auto p-4 divide-y divide-gray-100">
+            <p class="text-gray-500 text-center py-8">Votre panier est vide.</p>
+        </div>
+
+        <div class="p-4 bg-gray-100 border-t border-gray-200">
+            <div class="flex justify-between text-lg font-bold mb-4">
+                <span>Total :</span>
+                <span id="cartTotal" class="text-indigo-600">0.00 €</span>
+            </div>
+            
+            <!-- Conteneur où le bouton PayPal dynamique s'affichera -->
+            <div id="paypal-button-container"></div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-16 text-center text-sm">
+        <p>&copy; 2026 DigitalStore. Paiements sécurisés par PayPal.</p>
+    </footer>
+
+    <!-- Fichier JavaScript personnalisé -->
+    <script src="app.js"></script>
+</body>
+</html>

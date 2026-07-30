@@ -1,0 +1,14 @@
+/* Styles personnalisés additionnels si nécessaire */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ajustement pour l'animation du tiroir de panier */
+#cartDrawer {
+    transition: transform 0.3s ease-in-out;
+}
